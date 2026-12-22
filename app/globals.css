@@ -821,6 +821,9 @@ select {
 .spa .features {
   background: #b7ded2;
 }
+.spa .features p {
+  color: var(--ink);
+}
 @media (max-width: 700px) {
   .spa-hero .hero-inner {
     grid-template-columns: 1fr;
