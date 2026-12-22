@@ -935,3 +935,10 @@ footer .btn.btn-secondary:hover {
 .spa details { border-bottom: 1px solid #d8cfbc; }
 .spa footer { border-top: 0; }
 @media (max-width: 700px) { .spa h1 { font-size: clamp(2.7rem, 12vw, 3.8rem); } .spa-hero .photo { box-shadow: 0 0 0 8px var(--surface); margin: 8px; } .spa-intro { text-align: left; } .spa-intro h2::before { margin-inline: 0; } }
+
+/* Polimento: rótulos pequenos em caixa normal, sem tracking largo (legibilidade) */
+.spa .eyebrow, .spa .tag, .spa .offer-card .tag, .spa .btn, .spa nav a, .spa summary, .spa .offer-actions, .spa .steps li::before {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.spa .tag, .spa .offer-card .tag, .spa .eyebrow { font-size: 0.8125rem; }
