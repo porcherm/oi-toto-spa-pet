@@ -892,6 +892,31 @@ footer .btn.btn-secondary:hover {
   }
 }
 
+/* Alvos de toque de pelo menos 44px e legendas legíveis (ui-ux-pro-max: touch-target-size, readable-font-size) */
+.text-link,
+button.bare,
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+summary {
+  padding-block: 0.85rem;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+.photo figcaption,
+figcaption {
+  font-size: 0.8125rem;
+}
+
 /* Oi Totó Spa Pet — spa: sálvia, areia e pedra. Muito respiro, formas de seixo, serifa leve. */
 :root { --primary: #4f6a55; --dark: #26362b; --background: #f6f1e8; --ink: #2b3a2f; --surface: #e8e1d2; --muted: #55625a; --button-text: #fff; }
 .spa { --button-radius: 999px; --image-radius: 46% 54% 52% 48% / 58% 44% 56% 42%; --card-radius: 40px; --icon-radius: 50%; --footer-bg: #26362b; --card-bg: #fbf8f1; }
