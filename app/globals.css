@@ -770,69 +770,168 @@ select {
   }
 }
 
-:root {
-  --primary: #216e64;
-  --dark: #18504b;
-  --background: #f1f9f6;
-  --ink: #183b36;
-  --surface: #d9f0e8;
-  --muted: #46665e;
-  --button-text: #fff;
-}
-
-.spa {
-  --button-radius: 100px;
-  --image-radius: 50% 50% 18px 18px;
-  --card-radius: 22px;
-  --card-bg: #fff;
-  --icon-radius: 50%;
-}
-.spa h1,
-.spa h2 {
-  font-family: var(--serif), Georgia, serif;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  font-weight: 600;
-}
-.spa-hero {
-  background: linear-gradient(115deg, #d9f0e8 0%, #f1f9f6 76%);
-}
-.spa-hero .hero-inner {
-  grid-template-columns: 0.95fr 1fr;
-  gap: clamp(2rem, 5vw, 5rem);
-}
-.spa-hero .photo {
-  border: 12px solid #ffffffa0;
-}
-.spa-intro {
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
+  gap: 1rem;
 }
-.spa-intro .section-heading {
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
+  padding: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
+  border-radius: var(--card-radius, 14px);
+  background: var(--card-bg, var(--background));
+}
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.editorial {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 1.7rem;
+}
+.editorial .section-heading {
   margin: 0;
 }
-.spa-intro p {
-  max-width: 66ch;
-}
-.spa .offer-card {
-  border-color: #b8d5cc;
-}
-.spa .features {
-  background: #b7ded2;
-}
-.spa .features p {
-  color: var(--ink);
+.editorial p {
+  max-width: 65ch;
 }
 @media (max-width: 700px) {
-  .spa-hero .hero-inner {
+  .editorial {
     grid-template-columns: 1fr;
-  }
-  .spa-hero .hero-copy {
-    grid-row: 1;
-  }
-  .spa-intro {
-    grid-template-columns: 1fr;
-    gap: 1rem;
   }
 }
+
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
+  }
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Oi Totó Spa Pet — spa: sálvia, areia e pedra. Muito respiro, formas de seixo, serifa leve. */
+:root { --primary: #4f6a55; --dark: #26362b; --background: #f6f1e8; --ink: #2b3a2f; --surface: #e8e1d2; --muted: #55625a; --button-text: #fff; }
+.spa { --button-radius: 999px; --image-radius: 46% 54% 52% 48% / 58% 44% 56% 42%; --card-radius: 40px; --icon-radius: 50%; --footer-bg: #26362b; --card-bg: #fbf8f1; }
+.spa h1, .spa h2, .spa h3, .spa .brand strong { font-family: var(--serif), Georgia, serif; font-weight: 400; letter-spacing: -0.015em; }
+.spa h1 { font-size: clamp(3rem, 5.8vw, 5.2rem); line-height: 1.04; max-width: 12ch; }
+.spa h2 { font-size: clamp(2.1rem, 3.8vw, 3.2rem); }
+.spa h3 { font-size: 1.45rem; }
+.spa .eyebrow { letter-spacing: 0.2em; font-weight: 600; color: var(--primary); }
+.spa .btn { font-weight: 600; }
+.spa .btn-secondary { border: 1px solid var(--ink); }
+.spa .btn-secondary:hover { background: var(--ink); color: #fff; }
+.spa .demo-notice { background: #1b271f; }
+.spa header { background: var(--background); border-bottom: 1px solid #d8cfbc; }
+.spa .brand-mark { border-radius: 50%; font-family: var(--serif); font-weight: 400; }
+.spa nav a[aria-current="page"], .spa nav a:hover { border-color: var(--primary); }
+.spa-hero { background: var(--background); padding-block: 2rem 4rem; }
+.spa-hero .hero-description { color: var(--ink); }
+.spa-hero .photo { box-shadow: 0 0 0 14px var(--surface); margin: 14px; }
+.spa-hero .photo figcaption { left: 16%; right: 16%; bottom: 9%; border-radius: 999px; }
+.spa .section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+.spa-intro { text-align: center; max-width: 52rem; margin-inline: auto; }
+.spa-intro h2::before, .spa .section-heading h2::before { content: ""; display: block; width: 44px; height: 24px; margin: 0 auto 1.2rem 0; background: var(--surface); border-radius: 50%; box-shadow: 18px 8px 0 -4px #cdd9c8; }
+.spa-intro h2::before { margin-inline: auto; }
+.spa .offer-card { border: 0; background: #fbf8f1; padding: 2rem 1.8rem; transition: background-color .2s; }
+.spa .offer-card:nth-child(odd) { border-radius: 44px 24px 44px 24px; }
+.spa .offer-card:nth-child(even) { border-radius: 24px 44px 24px 44px; background: #eef1e8; }
+.spa .offer-icon { background: #cdd9c8; color: var(--dark); }
+.spa .offer-card .tag { color: var(--primary); letter-spacing: 0.12em; font-size: .72rem; text-transform: uppercase; font-weight: 600; }
+.spa .features { background: var(--surface); }
+.spa .features p { color: var(--ink); }
+.spa .process { background: var(--background); }
+.spa .steps { counter-reset: passo; }
+.spa .steps li { counter-increment: passo; text-align: center; border: 0; }
+.spa .steps .step-icon { display: none; }
+.spa .steps li::before { content: counter(passo); display: grid; place-items: center; width: 4rem; height: 3.2rem; margin: 0 auto 1rem; background: #cdd9c8; border-radius: 50%; font-family: var(--serif); font-size: 1.6rem; }
+.spa .contact-panel { background: #26362b; --ink: #f6f1e8; --muted: #d4dccf; --primary: #f6f1e8; --button-text: #26362b; color: #f6f1e8; }
+.spa .contact-panel .btn-secondary { color: #f6f1e8; border-color: #f6f1e8; }
+.spa .contact-panel .btn-secondary:hover { background: #f6f1e8; color: #26362b; }
+.spa .contact-panel .location { border-left-color: rgba(246,241,232,.3); }
+.spa summary { font-family: var(--serif); font-size: 1.3rem; }
+.spa details { border-bottom: 1px solid #d8cfbc; }
+.spa footer { border-top: 0; }
+@media (max-width: 700px) { .spa h1 { font-size: clamp(2.7rem, 12vw, 3.8rem); } .spa-hero .photo { box-shadow: 0 0 0 8px var(--surface); margin: 8px; } .spa-intro { text-align: left; } .spa-intro h2::before { margin-inline: 0; } }

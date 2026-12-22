@@ -35,6 +35,10 @@ Variáveis opcionais do teste: BASE_URL (padrão http://localhost:3000), BASE_PA
 - public/images/: imagem WebP gerada, explicitamente ilustrativa.
 - docs/: arquitetura, regras comerciais, manutenção, implantação, pendências e verificação.
 
+## Identidade visual
+
+Conceito: spa: sálvia, areia e pedra. Assinatura: muito respiro e formas de seixo. Fontes: Mulish e Newsreader (locais, licença SIL OFL em app/fonts). O tema fica na parte final de app/globals.css (a partir da linha 773); as linhas anteriores são a base estrutural comum e não devem mudar sem necessidade. Imagens continuam ilustrativas.
+
 ## Escopo e manutenção
 
 Rotas: /, /servicos, /servicos/[slug], /sobre, /contato. Existem pesquisa sem acentos, filtros por categoria, estado vazio, páginas de detalhe, FAQ, menu responsivo e encaminhamento de contato mediante confirmação.
